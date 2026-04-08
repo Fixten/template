@@ -4,10 +4,7 @@
     "back:dev": "pnpm --filter backend start",
     "back:build": "pnpm --filter backend run build",
     "back:test": "pnpm --filter backend test",
-    "back:prod": "pnpm --filter backend run prod",
-    "front:dev": "pnpm --filter frontend run dev",
-    "front:build": "pnpm --filter frontend run build",
-    "front:prod": "pnpm --filter frontend run prod"
+    "back:prod": "pnpm --filter backend run prod"
   },
   "packageManager": "pnpm@10.28.1",
   "dependencies": {

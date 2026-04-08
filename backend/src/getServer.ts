@@ -18,11 +18,7 @@ export default async function getServer() {
   apiRouter.get("/", (req, res) => {
     res.send("Hello World!");
   });
-  apiRouter.use("/settings", settingsRouter);
-  apiRouter.use("/material-type", materialTypeRouter);
-  apiRouter.use("/material", materialRouter);
-  apiRouter.use("/supply", supplyRouter);
-
+  // add routes
   app.use("/api", apiRouter);
   return app;
 }

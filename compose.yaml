@@ -10,25 +10,26 @@ services:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
     networks:
       - main
+    depends_on: mongo
 
-  frontend:
-    env_file:
-      - .env
-    build:
-      context: .
-      dockerfile: Dockerfile.frontend
-      args:
-        BACKEND_PORT: ${BACKEND_PORT}
-        FRONTEND_PORT: ${FRONTEND_PORT}
-        VITE_BACKEND_URL: ${VITE_BACKEND_URL}
-    restart: always
-
-    ports:
-      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
-    networks:
-      - main
+    mongo:
+      image: mongo:4.4.6
+      restart: always
+      ports:
+        - "27017:27017"
+      volumes:
+        - mongo:/data/db
+      environment:
+        - MONGO_INITDB_ROOT_USERNAME=admin
+        - MONGO_INITDB_ROOT_PASSWORD=${password}
+        - MONGO_INITDB_DATABASE=admin
+      command: --auth
+      networks:
+        main:
 
 networks:
   main:
     external: true
-    name: sklad-db_main
+    name: template-db_main
+volumes:
+  mongo:
